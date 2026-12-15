@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SeasonWise — your everyday seasonal companion.">
+  <title>SeasonWise AI | Seasonal Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SeasonWise home">
+        <span class="brand-mark">S</span>
+        <span>seasonwise<span class="brand-ai">.ai</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-page="assistant"><span>✳</span> AI assistant</button>
+        <button class="nav-item" data-page="history"><span>◷</span> History</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Preferences</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>A little more prepared.</strong>
+          <p>Simple seasonal guidance for everyday life.</p>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">G</div>
+          <div><strong>Guest user</strong><small>Local demo</small></div>
+          <span class="dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Overview</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span><span>Demo mode</span><div class="top-avatar">G</div></div>
+      </header>
+
+      <section class="page active-page" id="overviewPage">
+        <div class="welcome-row">
+          <div><div class="eyebrow">WEDNESDAY, DECEMBER 16</div><h1>Your season, <em>in focus.</em></h1><p class="subheading">A little insight can make the day feel easier.</p></div>
+          <button class="primary-button" data-go="assistant">✳ Ask SeasonWise</button>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-tag"><span>✦</span> YOUR DAILY SNAPSHOT</div>
+            <h2>Make room for<br><em>what matters.</em></h2>
+            <p>Get thoughtful suggestions for your day, your routines, and the season ahead.</p>
+            <button class="light-button" data-go="assistant">Get a recommendation <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="art-caption">A FRESH START <span>✦</span></div>
+          </div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Your daily overview</h2></div><span class="muted-note">Sample information</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Seasonal focus</span><span class="stat-icon lavender">✧</span></div><strong>Winter</strong><small>Take it one day at a time</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Today's mindset</span><span class="stat-icon peach">☼</span></div><strong>Stay balanced</strong><small>Small steps add up</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Your saved ideas</span><span class="stat-icon mint">♡</span></div><strong id="savedCount">0 ideas</strong><small>Recommendations saved in this demo</small></article>
+        </div>
+        <div class="section-heading tips-heading"><div><div class="eyebrow">A FEW IDEAS</div><h2>Seasonal inspiration</h2></div></div>
+        <div class="tip-grid">
+          <article class="tip-card"><div class="tip-emoji">☕</div><div><span class="tip-category">DAILY ROUTINE</span><h3>Create a calmer morning</h3><p>Give yourself a few quiet minutes before the day gets busy.</p><button class="text-button" data-prompt="Suggest a simple, calming morning routine.">Explore idea →</button></div></article>
+          <article class="tip-card"><div class="tip-emoji">🧣</div><div><span class="tip-category">SEASONAL WELLBEING</span><h3>Prepare for cooler days</h3><p>Think ahead about comfort, clothing, and your daily plans.</p><button class="text-button" data-prompt="How can I prepare for cooler days?">Explore idea →</button></div></article>
+          <article class="tip-card"><div class="tip-emoji">🌿</div><div><span class="tip-category">PERSONAL GROWTH</span><h3>Make space to recharge</h3><p>A short break can help you return with a clearer mind.</p><button class="text-button" data-prompt="Give me a few easy ways to recharge during a busy day.">Explore idea →</button></div></article>
+        </div>
+        <div class="demo-notice">ⓘ This is a frontend learning demo. Weather and recommendations are sample content, not live forecasts or AI responses.</div>
+      </section>
+
+      <section class="page" id="assistantPage">
+        <div class="page-intro"><div class="eyebrow">YOUR PERSONAL COMPANION</div><h1>Ask <em>SeasonWise.</em></h1><p class="subheading">Explore ideas, plan ahead, and make everyday decisions with confidence.</p></div>
+        <div class="chat-layout">
+          <div class="chat-card">
+            <div class="chat-header"><div class="assistant-avatar">✳</div><div><strong>SeasonWise assistant</strong><small><span class="status-dot"></span> Demo assistant · Offline</small></div><span class="demo-pill">SAMPLE MODE</span></div>
+            <div class="chat-messages" id="chatMessages"><div class="message assistant-message"><div class="message-avatar">✳</div><div class="message-bubble"><p>Hi there! I'm your SeasonWise demo assistant. What would you like help thinking through today?</p><small>Sample response</small></div></div></div>
+            <div class="suggestion-row"><button class="suggestion" data-prompt="Help me plan a balanced day.">Plan my day</button><button class="suggestion" data-prompt="Share some practical seasonal wellbeing tips.">Seasonal tips</button><button class="suggestion" data-prompt="How can I prepare for a change in weather?">Prepare ahead</button></div>
+            <form class="chat-input-row" id="chatForm"><input id="chatInput" type="text" placeholder="Ask a question..." autocomplete="off" aria-label="Your question"><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+            <div class="chat-footnote">Demo replies are generated locally. No message is sent to an AI service.</div>
+          </div>
+          <aside class="side-note"><div class="note-icon">✦</div><h3>Good questions start anywhere.</h3><p>Ask about routines, seasonal preparation, planning, or everyday wellbeing.</p><div class="note-divider"></div><strong>Coming in later phases</strong><ul><li>Secure account sign-in</li><li>Real AI responses</li><li>Saved history across devices</li></ul></aside>
+        </div>
+      </section>
+
+      <section class="page" id="historyPage">
+        <div class="page-intro"><div class="eyebrow">YOUR ACTIVITY</div><h1>Saved <em>ideas.</em></h1><p class="subheading">Recommendations you choose to keep will appear here.</p></div>
+        <div class="history-list" id="historyList"><div class="empty-state"><div>◷</div><h3>No saved ideas yet</h3><p>Visit the AI assistant and save a recommendation you want to revisit.</p><button class="primary-button" data-go="assistant">Open assistant</button></div></div>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <div class="page-intro"><div class="eyebrow">MAKE IT YOURS</div><h1>Your <em>preferences.</em></h1><p class="subheading">Choose what kind of suggestions you'd like to see.</p></div>
+        <div class="settings-card">
+          <div class="setting-row"><div><strong>Display name</strong><p>Used to personalise this local demo.</p></div><input id="displayName" value="Guest" maxlength="30"></div>
+          <div class="setting-row"><div><strong>Favourite topic</strong><p>What would you like more ideas about?</p></div><select id="topicSelect"><option>Daily routines</option><option>Seasonal wellbeing</option><option>Travel and planning</option><option>Learning and productivity</option></select></div>
+          <div class="setting-row"><div><strong>Units</strong><p>Preference for future weather information.</p></div><select id="unitSelect"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></div>
+          <div class="settings-actions"><span id="settingsStatus">Changes are stored only in this browser.</span><button class="primary-button" id="saveSettings">Save preferences</button></div>
+        </div>
+        <div class="demo-notice">Your settings are currently saved in this browser only. Later, we'll connect Cognito and DynamoDB to support real accounts and cloud storage.</div>
+      </section>
+
+      <footer class="footer"><span>© 2026 SeasonWise AI</span><span>Built as an AWS learning project <span class="footer-spark">✦</span></span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
