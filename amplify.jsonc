@@ -1,0 +1,8 @@
+{
+  "name": "seasonwiseai",
+  "deploy": {
+    "install": "echo skip",
+    "build": "mkdir -p dist && cp index.html style.css script.js dist/",
+    "output_directory": "dist"
+  }
+}
